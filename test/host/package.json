@@ -1,0 +1,9 @@
+{
+  "name": "gridpin-host-check",
+  "version": "0.0.0",
+  "private": true,
+  "publisher": "gridpin-test",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./noop.js",
+  "activationEvents": []
+}

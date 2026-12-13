@@ -1,0 +1,93 @@
+{
+  "name": "gridpin-geocoder",
+  "displayName": "GridPin Offline Geocoder",
+  "description": "Geocode selected addresses and CSV address columns on your own machine: one downloadable file per country, no API key, addresses are not sent anywhere.",
+  "version": "0.1.0",
+  "publisher": "gridpin",
+  "license": "Apache-2.0",
+  "icon": "icon.png",
+  "homepage": "https://gridpin.dev/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gridpin/gridpin.git"
+  },
+  "bugs": {
+    "email": "contact@gridpin.dev"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Data Science",
+    "Other"
+  ],
+  "keywords": [
+    "geocoding",
+    "geocoder",
+    "address",
+    "csv",
+    "offline",
+    "coordinates",
+    "latitude longitude"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "gridpin.geocodeSelection",
+        "title": "Geocode selection",
+        "category": "GridPin"
+      },
+      {
+        "command": "gridpin.addToCsv",
+        "title": "Add coordinates to a CSV address column",
+        "category": "GridPin"
+      },
+      {
+        "command": "gridpin.downloadCountry",
+        "title": "Download a country",
+        "category": "GridPin"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "gridpin.geocodeSelection",
+          "when": "editorHasSelection",
+          "group": "gridpin"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GridPin",
+      "properties": {
+        "gridpin.country": {
+          "type": "string",
+          "default": "",
+          "description": "Country code of the downloaded file to geocode with (for example fr, us, br). GridPin answers only for this country."
+        },
+        "gridpin.downloadBaseUrl": {
+          "type": "string",
+          "default": "https://dl.gridpin.dev",
+          "description": "Where country files are downloaded from. Every file is checked against the SHA-256 of the release, whatever the address."
+        },
+        "gridpin.largeSheetWarningMB": {
+          "type": "number",
+          "default": 600,
+          "description": "Ask before downloading a country file larger than this many MB (the file is held in memory while geocoding)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/core.test.mjs",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "gridpin-wasm": "0.12.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  }
+}

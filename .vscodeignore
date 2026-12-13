@@ -1,0 +1,7 @@
+test/**
+.gitignore
+node_modules/.bin/**
+node_modules/@*/**
+node_modules/**/README.md
+**/*.map
+.github/**

@@ -1,0 +1,28 @@
+name: publish
+# Publishes the extension to the Visual Studio Marketplace with Trusted Publishing (OIDC): no token is stored anywhere.
+# Runs only by hand, and only after an approval on the "marketplace" environment.
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: marketplace
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Package
+        run: |
+          npx vsce package -o extension.vsix
+          unzip -l extension.vsix
+          if unzip -l extension.vsix | grep -qE ' extension/(\.github|test)/'; then
+            echo "::error::the package carries workflow or test files"; exit 1
+          fi
+      - name: Publish
+        run: npx vsce publish --oidc --packagePath extension.vsix

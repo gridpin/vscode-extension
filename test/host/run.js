@@ -50,11 +50,11 @@ exports.run = async function run() {
       await vscode.commands.executeCommand('workbench.action.closeAllEditors');
       const t0 = Date.now();
       await vscode.commands.executeCommand('gridpin.downloadCountry', 'rs');
-      step('download of Serbia from the mirror, checked and kept', sheetsIn(storage).join() === 'v0.12.0/serbia.bin',
+      step('download of Serbia from the mirror, checked and kept', sheetsIn(storage).join() === 'v0.13.0/serbia.bin',
         { files: sheetsIn(storage), ms: Date.now() - t0 });
       step('the country setting is rs', vscode.workspace.getConfiguration('gridpin').get('country') === 'rs');
     } else {
-      step('the file is still there after the restart', sheetsIn(storage).join() === 'v0.12.0/serbia.bin', sheetsIn(storage));
+      step('the file is still there after the restart', sheetsIn(storage).join() === 'v0.13.0/serbia.bin', sheetsIn(storage));
     }
     // Several lines: a new CSV document (one line would wait on Insert/Copy).
     const ed2 = await editorWith('Knez Mihailova 5, Beograd\nBulevar oslobođenja 100, Novi Sad\nUlica Kvorvaliks 9, Niš\n', 'plaintext');

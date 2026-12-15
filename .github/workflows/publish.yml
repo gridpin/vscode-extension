@@ -1,6 +1,6 @@
 name: publish
 # Publishes the extension to the Visual Studio Marketplace with Trusted Publishing (OIDC): no token is stored anywhere.
-# Runs only by hand, and only after an approval on the "marketplace" environment.
+# Runs only by hand, from main; the "marketplace" environment accepts no other branch.
 on:
   workflow_dispatch:
 

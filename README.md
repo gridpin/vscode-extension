@@ -1,6 +1,6 @@
 # GridPin Offline Geocoder for VS Code
 
-**Countries:** Australia, Belgium, Brazil, Canada, Czechia, France, Germany, Italy, Mexico, Netherlands, New Zealand, Poland, Serbia, Spain, United States. For addresses in other countries there are no answers.
+**Countries:** Australia, Belgium, Brazil, Canada, Czechia, France, Germany, Italy, Mexico, Netherlands, New Zealand, Poland, Portugal, Serbia, Spain, United States. For addresses in other countries there are no answers.
 
 Turn addresses into coordinates inside the editor: select an address, or pick the address column of a CSV file. GridPin reads one downloadable file per country on your machine, so there is no API key, no rate limit, and your addresses are not sent to a geocoding service.
 
